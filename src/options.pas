@@ -18,9 +18,9 @@ const
 
 const
   {$IFDEF CRRZ2PDF}
-  COPYRIGHT_ABOUT = 'Copyright 2025, jvalavanis@gmail.com';
+  COPYRIGHT_ABOUT = 'Copyright 2025 - 2026, jvalavanis@gmail.com';
   {$ELSE}
-  COPYRIGHT_ABOUT = '© 2025, jvalavanis@gmail.com';
+  COPYRIGHT_ABOUT = '© 2025 - 2026, jvalavanis@gmail.com';
   {$ENDIF}
 
 

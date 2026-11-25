@@ -115,7 +115,7 @@ AutoIncBuild=1
 MajorVer=1
 MinorVer=1
 Release=2
-Build=4
+Build=5
 Debug=0
 PreRelease=0
 Special=0
@@ -126,7 +126,7 @@ CodePage=1252
 [Version Info Keys]
 CompanyName=Jim Valavanis
 FileDescription=A tool to create pdf files
-FileVersion=1.1.2.4
+FileVersion=1.1.2.5
 InternalName=PDFCreator
 LegalCopyright=(c) 2025-2026 by Jim Valavanis
 LegalTrademarks=(c) 2025-2026 by Jim Valavanis
