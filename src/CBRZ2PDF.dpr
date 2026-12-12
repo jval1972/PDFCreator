@@ -37,7 +37,8 @@ uses
   LibJpegDelphi in 'LibJpegDelphi.pas',
   LibTiffDelphi in 'LibTiffDelphi.pas',
   ZLibDelphi in 'ZLibDelphi.pas',
-  xTIFF in 'xTIFF.pas';
+  xTIFF in 'xTIFF.pas',
+  libwebpdll in 'libwebpdll.pas';
 
 const
   s_iniFile = 'CBRZ2PDF.ini';

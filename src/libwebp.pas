@@ -17,8 +17,8 @@ unit libwebp;
 {$MINENUMSIZE 4}
 
 interface
-const
-  LIB_WEBP = 'libwebp.dll';
+//const
+//  LIB_WEBP = 'libwebp.dll';
 
 
 //-----------------------------------------------------------------------------
@@ -218,39 +218,40 @@ type
   Main decoding functions for WEBP images.
  ******************************************************************************)
 
-procedure WebPFree(p : pointer); cdecl; external LIB_WEBP;
+var
+  WebPFree: procedure(p : pointer); cdecl;
 
 // Return the decoder's version number, packed in hexadecimal using 8bits for
 // each of major/minor/revision. E.g: v2.5.7 is 0x020507.
-function WebPGetDecoderVersion: Integer; cdecl; external LIB_WEBP;
+  WebPGetDecoderVersion: function: Integer; cdecl;
 
 // Retrieve basic header information: width, height.
 // This function will also validate the header and return 0 in
 // case of formatting error.
 // Pointers *width/*height can be passed NULL if deemed irrelevant.
-function WebPGetInfo(const data: PByte; data_size: Cardinal;
-  width, height: PInteger): Integer; cdecl; external LIB_WEBP;
+  WebPGetInfo: function(const data: PByte; data_size: Cardinal;
+    width, height: PInteger): Integer; cdecl;
 
 // Decodes WEBP images pointed to by *data and returns RGB samples, along
 // with the dimensions in *width and *height.
 // The returned pointer should be deleted calling WebPFree(data).
 // Returns NULL in case of error.
-function WebPDecodeRGB(const data: PByte; data_size: Cardinal;
-  width, height: PInteger): PByte; cdecl; external LIB_WEBP;
+  WebPDecodeRGB: function(const data: PByte; data_size: Cardinal;
+    width, height: PInteger): PByte; cdecl;
 
 // Same as WebPDecodeRGB, but returning RGBA data.
-function WebPDecodeRGBA(const data: PByte; data_size: Cardinal;
-  width, height: PInteger): PByte; cdecl; external LIB_WEBP;
+  WebPDecodeRGBA: function(const data: PByte; data_size: Cardinal;
+    width, height: PInteger): PByte; cdecl;
 
 // This variant decode to BGR instead of RGB.
-function WebPDecodeBGR(const data: PByte; data_size: Cardinal;
-  width, height: PInteger): PByte; cdecl; external LIB_WEBP;
+  WebPDecodeBGR: function(const data: PByte; data_size: Cardinal;
+    width, height: PInteger): PByte; cdecl;
 // This variant decodes to BGRA instead of RGBA.
-function WebPDecodeBGRA(const data: PByte; data_size: Cardinal;
-  width, height: PInteger): PByte; cdecl; external LIB_WEBP;
+  WebPDecodeBGRA: function(const data: PByte; data_size: Cardinal;
+    width, height: PInteger): PByte; cdecl;
 
-function WebPDecodeARGB(const data: PByte; data_size: Cardinal;
-  width, height: PInteger): PByte; cdecl; external LIB_WEBP;
+  WebPDecodeARGB: function(const data: PByte; data_size: Cardinal;
+    width, height: PInteger): PByte; cdecl;
 
 // Decode WEBP images stored in *data in Y'UV format(*). The pointer returned is
 // the Y samples buffer. Upon return, *u and *v will point to the U and V
@@ -261,8 +262,8 @@ function WebPDecodeARGB(const data: PByte; data_size: Cardinal;
 // have a common stride returned as '*uv_stride'.
 // Return NULL in case of error.
 // (*) Also named Y'CbCr. See: http://en.wikipedia.org/wiki/YCbCr
-function WebPDecodeYUV(const data: PByte; data_size: Cardinal; width, height: PInteger;
-  var u, v: PByte; stride, uv_stride: PInteger): PByte; cdecl; external LIB_WEBP;
+  WebPDecodeYUV: function(const data: PByte; data_size: Cardinal; width, height: PInteger;
+    var u, v: PByte; stride, uv_stride: PInteger): PByte; cdecl;
 
 // These three functions are variants of the above ones, that decode the image
 // directly into a pre-allocated buffer 'output_buffer'. The maximum storage
@@ -272,18 +273,18 @@ function WebPDecodeYUV(const data: PByte; data_size: Cardinal; width, height: PI
 // The parameter 'output_stride' specifies the distance (in bytes)
 // between scanlines. Hence, output_buffer_size is expected to be at least
 // output_stride x picture-height.
-function WebPDecodeRGBInto(const data: PByte; data_size: Cardinal;
-  output_buffer: PByte; output_buffer_size, output_stride: Integer): PByte; cdecl; external LIB_WEBP;
+  WebPDecodeRGBInto: function(const data: PByte; data_size: Cardinal;
+    output_buffer: PByte; output_buffer_size, output_stride: Integer): PByte; cdecl;
 
-function WebPDecodeRGBAInto(const data: PByte; data_size: Cardinal;
-  output_buffer: PByte; output_buffer_size, output_stride: Integer): PByte; cdecl; external LIB_WEBP;
+  WebPDecodeRGBAInto: function(const data: PByte; data_size: Cardinal;
+    output_buffer: PByte; output_buffer_size, output_stride: Integer): PByte; cdecl;
 
 // BGR variants
-function WebPDecodeBGRInto(const data: PByte; data_size: Cardinal;
-  output_buffer: PByte; output_buffer_size, output_stride: Integer): PByte; cdecl; external LIB_WEBP;
+  WebPDecodeBGRInto: function(const data: PByte; data_size: Cardinal;
+    output_buffer: PByte; output_buffer_size, output_stride: Integer): PByte; cdecl;
 
-function WebPDecodeBGRAInto(const data: PByte; data_size: Cardinal;
-  output_buffer: PByte; output_buffer_size, output_stride: Integer): PByte; cdecl; external LIB_WEBP;
+  WebPDecodeBGRAInto: function(const data: PByte; data_size: Cardinal;
+    output_buffer: PByte; output_buffer_size, output_stride: Integer): PByte; cdecl;
 
 // WebPDecodeYUVInto() is a variant of WebPDecodeYUV() that operates directly
 // into pre-allocated luma/chroma plane buffers. This function requires the
@@ -292,10 +293,9 @@ function WebPDecodeBGRAInto(const data: PByte; data_size: Cardinal;
 // 'u_size' and 'v_size' respectively.
 // Pointer to the luma plane ('*luma') is returned or NULL if an error occurred
 // during decoding (or because some buffers were found to be too small).
-function WebPDecodeYUVInto(const data: PByte; data_size: Cardinal;
-                           luma: PByte; luma_size, luma_stride: Integer;
-                           u: PByte; u_size, u_stride: Integer;
-                           v: PByte; v_size, v_stride: Integer): PByte; cdecl; external LIB_WEBP;
+  WebPDecodeYUVInto: function(const data: PByte; data_size: Cardinal;
+    luma: PByte; luma_size, luma_stride: Integer; u: PByte; u_size, u_stride: Integer;
+    v: PByte; v_size, v_stride: Integer): PByte; cdecl; 
 
 //-----------------------------------------------------------------------------
 // Incremental decoding
@@ -321,15 +321,15 @@ function WebPDecodeYUVInto(const data: PByte; data_size: Cardinal;
 //   WebPIDelete(idec);
 
 // Creates a WebPIDecoder object. Returns NULL in case of failure.
-function WebPINew(mode: WEBP_CSP_MODE): PWebPIDecoder; cdecl; external LIB_WEBP;
+  WebPINew: function(mode: WEBP_CSP_MODE): PWebPIDecoder; cdecl;
 
 // This function allocates and initializes an incremental-decoder object, which
 // will output the r/g/b(/a) samples specified by 'mode' into a preallocated
 // buffer 'output_buffer'. The size of this buffer is at least
 // 'output_buffer_size' and the stride (distance in bytes between two scanlines)
 // is specified by 'output_stride'. Returns NULL if the allocation failed.
-function WebPINewRGB(mode: WEBP_CSP_MODE; output_buffer: PByte;
-  output_buffer_size, output_stride: Integer): PWebPIDecoder; cdecl; external LIB_WEBP;
+  WebPINewRGB: function(mode: WEBP_CSP_MODE; output_buffer: PByte;
+    output_buffer_size, output_stride: Integer): PWebPIDecoder; cdecl;
 
 // This function allocates and initializes an incremental-decoder object, which
 // will output the raw luma/chroma samples into a preallocated planes. The luma
@@ -338,39 +338,38 @@ function WebPINewRGB(mode: WEBP_CSP_MODE; output_buffer: PByte;
 // 'u_size' and 'u_stride' parameters, and the chroma-v plane by 'v', 'v_size'
 // and 'v_size'.
 // Returns NULL if the allocation failed.
-function WebPINewYUV(luma: PByte; luma_size, luma_stride: Integer;
-                          u: PByte; u_size, u_stride: Integer;
-                          v: PByte; v_size, v_stride: Integer): PWebPIDecoder; cdecl; external LIB_WEBP;
+  WebPINewYUV: function(luma: PByte; luma_size, luma_stride: Integer; u: PByte;
+    u_size, u_stride: Integer; v: PByte; v_size, v_stride: Integer): PWebPIDecoder; cdecl;
 
 // Deletes the WebpBuffer object and associated memory. Must always be called
 // if WebPINew, WebPINewRGB or WebPINewYUV succeeded.
-procedure WebPIDelete(const idec: PWebPIDecoder); cdecl; external LIB_WEBP;
+  WebPIDelete: procedure(const idec: PWebPIDecoder); cdecl;
 
 // Copies and decodes the next available data. Returns VP8_STATUS_OK when
 // the image is successfully decoded. Returns VP8_STATUS_SUSPENDED when more
 // data is expected. Returns error in other cases.
-function WebPIAppend(const idec: PWebPIDecoder; const data: PByte;
-  data_size: Cardinal): TVP8StatusCode; cdecl; external LIB_WEBP;
+  WebPIAppend: function(const idec: PWebPIDecoder; const data: PByte;
+    data_size: Cardinal): TVP8StatusCode; cdecl;
 
 // A variant of the above function to be used when data buffer contains
 // partial data from the beginning. In this case data buffer is not copied
 // to the internal memory.
 // Note that the value of the 'data' pointer can change between calls to
 // WebPIUpdate, for instance when the data buffer is resized to fit larger data.
-function WebPIUpdate(const idec: PWebPIDecoder; const data: PByte;
-  data_size: Cardinal): TVP8StatusCode; cdecl; external LIB_WEBP;
+  WebPIUpdate: function(const idec: PWebPIDecoder; const data: PByte;
+    data_size: Cardinal): TVP8StatusCode; cdecl;
 
 // Returns the RGB image decoded so far. Returns NULL if output params are not
 // initialized yet. *last_y is the index of last decoded row in raster scan
 // order. Some pointers (*last_y, *width etc.) can be NULL if corresponding
 // information is not needed.
-function WebPIDecGetRGB(const idec: PWebPIDecoder; last_y, width,
-  height, stride: PInteger): PByte; cdecl; external LIB_WEBP;
+  WebPIDecGetRGB: function(const idec: PWebPIDecoder; last_y, width,
+    height, stride: PInteger): PByte; cdecl;
 
 // Same as above function to get YUV image. Returns pointer to the luma plane
 // or NULL in case of error.
-function WebPIDecGetYUV(const idec: PWebPIDecoder; last_y: PInteger;
-  var u, v: PByte; width, height, stride, uv_stride: PInteger): PByte; cdecl; external LIB_WEBP;
+  WebPIDecGetYUV: function(const idec: PWebPIDecoder; last_y: PInteger;
+    var u, v: PByte; width, height, stride, uv_stride: PInteger): PByte; cdecl;
 
 
 (*******************************************************************************
@@ -398,32 +397,33 @@ function WebPIDecGetYUV(const idec: PWebPIDecoder; last_y: PInteger;
 
 
 // Create a new decoder object.
-function VP8New: PWebPIDecoder; cdecl; external LIB_WEBP;
+  VP8New: function: PWebPIDecoder; cdecl;
 
 // Must be called to make sure 'io' is initialized properly.
 // Returns false in case of version mismatch. Upon such failure, no other
 // decoding function should be called (VP8Decode, VP8GetHeaders, ...)
 function VP8InitIo(const io: PVP8Io): Integer;
 
+var
 // Start decoding a new picture. Returns true if ok.
-function VP8GetHeaders(const dec: PVP8Decoder; const io: PVP8Io): Integer; cdecl; external LIB_WEBP;
+  VP8GetHeaders: function(const dec: PVP8Decoder; const io: PVP8Io): Integer; cdecl;
 
 // Decode a picture. Will call VP8GetHeaders() if it wasn't done already.
 // Returns false in case of error.
-function VP8Decode(const dec: PVP8Decoder; const io: PVP8Io): Integer; cdecl; external LIB_WEBP;
+  VP8Decode: function(const dec: PVP8Decoder; const io: PVP8Io): Integer; cdecl;
 
 // Return current status of the decoder:
-function VP8Status(const dec: PVP8Decoder): TVP8StatusCode; cdecl; external LIB_WEBP;
+  VP8Status: function(const dec: PVP8Decoder): TVP8StatusCode; cdecl;
 
 // return readable string corresponding to the last status.
-function VP8StatusMessage(const dec: PVP8Decoder): PAnsiChar; cdecl; external LIB_WEBP;
+  VP8StatusMessage: function(const dec: PVP8Decoder): PAnsiChar; cdecl;
 
 // Resets the decoder in its initial state, reclaiming memory.
 // Not a mandatory call between calls to VP8Decode().
-procedure VP8Clear(const dec: PVP8Decoder); cdecl; external LIB_WEBP;
+  VP8Clear: procedure(const dec: PVP8Decoder); cdecl;
 
 // Destroy the decoder object.
-procedure VP8Delete(const dec: PVP8Decoder); cdecl; external LIB_WEBP;
+  VP8Delete: procedure(const dec: PVP8Decoder); cdecl;
 
 (******************************************************************************
   WebP encoder: main interface
@@ -431,7 +431,7 @@ procedure VP8Delete(const dec: PVP8Decoder); cdecl; external LIB_WEBP;
 
 // Return the encoder's version number, packed in hexadecimal using 8bits for
 // each of major/minor/revision. E.g: v2.5.7 is 0x020507.
-function WebPGetEncoderVersion: Integer; cdecl; external LIB_WEBP;
+  WebPGetEncoderVersion: function: Integer; cdecl;
 
 //-----------------------------------------------------------------------------
 // One-stop-shop call! No questions asked:
@@ -440,33 +440,33 @@ function WebPGetEncoderVersion: Integer; cdecl; external LIB_WEBP;
 // an error occurred. The compressed data must be released by the caller
 // using the call 'WebPFree(output)'.
 // Currently, alpha values are discarded.
-function WebPEncodeRGB(const rgb: PByte; width, height, stride: Integer;
-  quality_factor: single; var output: PByte): Cardinal; cdecl; external LIB_WEBP;
+  WebPEncodeRGB: function(const rgb: PByte; width, height, stride: Integer;
+    quality_factor: single; var output: PByte): Cardinal; cdecl;
 
-function WebPEncodeBGR(const bgr: PByte; width, height, stride: Integer;
-  quality_factor: Single; var output: PByte): Cardinal; cdecl; external LIB_WEBP;
+  WebPEncodeBGR: function(const bgr: PByte; width, height, stride: Integer;
+    quality_factor: Single; var output: PByte): Cardinal; cdecl;
 
-function WebPEncodeRGBA(const rgba: PByte; width, height, stride: Integer;
-  quality_factor: Single; var output: PByte): Cardinal; cdecl; external LIB_WEBP;
+  WebPEncodeRGBA: function(const rgba: PByte; width, height, stride: Integer;
+    quality_factor: Single; var output: PByte): Cardinal; cdecl;
 
 
-function WebPEncodeBGRA(const bgra: PByte; width, height, stride: Integer;
-  quality_factor: Single; var output: PByte): Cardinal; cdecl; external LIB_WEBP;
+  WebPEncodeBGRA: function(const bgra: PByte; width, height, stride: Integer;
+    quality_factor: Single; var output: PByte): Cardinal; cdecl;
 
 // Note these functions, like the lossy versions, use the library's default
 // settings. For lossless this means 'exact' is disabled. RGB values in
 // transparent areas will be modified to improve compression.
-function WebPEncodeLosslessRGB(const bgra: PByte; width, height, stride: Integer;
-  var output: PByte): Cardinal; cdecl; external LIB_WEBP;
+  WebPEncodeLosslessRGB: function(const bgra: PByte; width, height, stride: Integer;
+    var output: PByte): Cardinal; cdecl;
 
-function WebPEncodeLosslessBGR(const bgra: PByte; width, height, stride: Integer;
-  var output: PByte): Cardinal; cdecl; external LIB_WEBP;
+  WebPEncodeLosslessBGR: function(const bgra: PByte; width, height, stride: Integer;
+    var output: PByte): Cardinal; cdecl;
 
-function WebPEncodeLosslessRGBA(const bgra: PByte; width, height, stride: Integer;
-  var output: PByte): Cardinal; cdecl; external LIB_WEBP;
+  WebPEncodeLosslessRGBA: function(const bgra: PByte; width, height, stride: Integer;
+  var output: PByte): Cardinal; cdecl;
 
-function WebPEncodeLosslessBGRA(const bgra: PByte; width, height, stride: Integer;
-  var output: PByte): Cardinal; cdecl; external LIB_WEBP;
+  WebPEncodeLosslessBGRA: function(const bgra: PByte; width, height, stride: Integer;
+  var output: PByte): Cardinal; cdecl;
 
 // Should always be called, to initialize a fresh WebPConfig structure before
 // modification. Returns 0 in case of version mismatch. WebPConfigInit() must
@@ -480,8 +480,9 @@ function WebPConfigInit(const config: PWebPConfig): Integer;
 function WebPConfigPreset(const config: PWebPConfig; preset: TWebPPreset;
   quality: Single): Integer;
 
+var
 // Returns 1 if all parameters are in valid range and the configuration is OK.
-function WebPValidateConfig(const config: PWebPConfig): Integer; cdecl; external LIB_WEBP;
+  WebPValidateConfig: function(const config: PWebPConfig): Integer; cdecl;
 
 // Should always be called, to initialize the structure. Returns 0 in case of
 // version mismatch. WebPPictureInit() must have succeeded before using the
@@ -495,38 +496,39 @@ function WebPPictureInit(const picture: PWebPPicture): Integer;
 // Allocate y/u/v buffers as per width/height specification.
 // Note! This function will free the previous buffer if needed.
 // Returns 0 in case of memory error.
-function WebPPictureAlloc(const picture: PWebPPicture): Integer; cdecl; external LIB_WEBP;
+var
+  WebPPictureAlloc: function(const picture: PWebPPicture): Integer; cdecl;
 
 // Release memory allocated by WebPPictureAlloc() or WebPPictureImport*()
 // Note that this function does _not_ free the memory pointed to by 'picture'.
-procedure WebPPictureFree(const picture: PWebPPicture); cdecl; external LIB_WEBP;
+  WebPPictureFree: procedure(const picture: PWebPPicture); cdecl;
 
 // Copy the pixels of *src into *dst, using WebPPictureAlloc.
 // Returns 0 in case of memory allocation error.
-function WebPPictureCopy(const src, dst: PWebPPicture): Integer; cdecl; external LIB_WEBP;
+  WebPPictureCopy: function(const src, dst: PWebPPicture): Integer; cdecl;
 
 // self-crops a picture to the rectangle defined by top/left/width/height.
 // Returns 0 in case of memory allocation error, or if the rectangle is
 // outside of the source picture.
-function WebPPictureCrop(const picture: PWebPPicture;
-  left, top, width, height: Integer): Integer; cdecl; external LIB_WEBP;
+  WebPPictureCrop: function(const picture: PWebPPicture;
+    left, top, width, height: Integer): Integer; cdecl;
 
 // Colorspace conversion function. Previous buffer will be free'd, if any.
 // *rgb buffer should have a size of at least height * rgb_stride.
 // Returns 0 in case of memory error.
-function WebPPictureImportRGB(const picture: PWebPPicture;
-  const rgb: PByte; rgb_stride: Integer): Integer; cdecl; external LIB_WEBP;
+  WebPPictureImportRGB: function(const picture: PWebPPicture;
+    const rgb: PByte; rgb_stride: Integer): Integer; cdecl;
 
 // Same, but for RGBA buffer. Alpha information is ignored.
-function WebPPictureImportRGBA(const picture: PWebPPicture;
-  const rgba: PByte; rgba_stride: Integer): Integer; cdecl; external LIB_WEBP;
+  WebPPictureImportRGBA: function(const picture: PWebPPicture;
+    const rgba: PByte; rgba_stride: Integer): Integer; cdecl;
 
 // Variant of the above, but taking BGR input:
-function WebPPictureImportBGR(const picture: PWebPPicture;
-  const bgr: PByte; bgr_stride: Integer): Integer; cdecl; external LIB_WEBP;
+  WebPPictureImportBGR: function(const picture: PWebPPicture;
+    const bgr: PByte; bgr_stride: Integer): Integer; cdecl;
 
-function WebPPictureImportBGRA(const picture: PWebPPicture;
-  const bgra: PByte; bgra_stride: Integer): Integer; cdecl; external LIB_WEBP;
+  WebPPictureImportBGRA: function(const picture: PWebPPicture;
+    const bgra: PByte; bgra_stride: Integer): Integer; cdecl;
 
 //-----------------------------------------------------------------------------
 // Main call
@@ -535,13 +537,20 @@ function WebPPictureImportBGRA(const picture: PWebPPicture;
 // 'picture' must be less than 16384x16384 in dimension, and the 'config' object
 // must be a valid one.
 // Returns false in case of error, true otherwise.
-function WebPEncode(const config: PWebPConfig; const picture: PWebPPicture): Integer; cdecl; external LIB_WEBP;
+  WebPEncode: function(const config: PWebPConfig; const picture: PWebPPicture): Integer; cdecl;
 
+function libwebp_LoadLibrary: boolean;
+
+procedure libwebp_FreeLibrary;
 
 implementation
 
+uses
+  BTMemoryModule, libwebpdll;
+
 // Internal, version-checked, entry point
-function VP8InitIoInternal(const io: PVP8Io; bersion: Integer): Integer; cdecl; external LIB_WEBP;
+var
+  VP8InitIoInternal: function(const io: PVP8Io; bersion: Integer): Integer; cdecl;
 
 const
   WEBP_DECODER_ABI_VERSION = $0001;
@@ -555,8 +564,9 @@ end;
 const
   WEBP_ENCODER_ABI_VERSION = $0001;
 
-function WebPConfigInitInternal(const conf: PWebPConfig; preset: TWebPPreset;
-  quality: single; version: Integer): Integer; cdecl; external LIB_WEBP;
+var
+  WebPConfigInitInternal: function(const conf: PWebPConfig; preset: TWebPPreset;
+    quality: single; version: Integer): Integer; cdecl;
 
 function WebPConfigInit(const config: PWebPConfig): Integer;
 begin
@@ -570,11 +580,84 @@ begin
 end;
 
 // Internal, version-checked, entry point
-function WebPPictureInitInternal(const picture: PWebPPicture; version: Integer): Integer; cdecl; external LIB_WEBP;
+var
+  WebPPictureInitInternal: function(const picture: PWebPPicture; version: Integer): Integer; cdecl;
 
 function WebPPictureInit(const picture: PWebPPicture): Integer;
 begin
   Result := WebPPictureInitInternal(picture, WEBP_ENCODER_ABI_VERSION);
+end;
+
+var
+  wp_MemoryModule: PBTMemoryModule;
+
+function libwebp_LoadLibrary: boolean;
+begin
+  wp_MemoryModule := BTMemoryLoadLibary(@_LIBWEBP, _LIBWEBP_SIZE);
+  if wp_MemoryModule = nil then
+  begin
+    Result := False;
+    Exit;
+  end;
+
+  @VP8InitIoInternal := BTMemoryGetProcAddress(wp_MemoryModule, 'VP8InitIoInternal');
+  @WebPConfigInitInternal := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPConfigInitInternal');
+  @WebPPictureInitInternal := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPPictureInitInternal');
+  @WebPFree := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPFree');
+  @WebPGetDecoderVersion := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPGetDecoderVersion');
+  @WebPGetInfo := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPGetInfo');
+  @WebPDecodeRGB := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPDecodeRGB');
+  @WebPDecodeRGBA := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPDecodeRGBA');
+  @WebPDecodeBGR := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPDecodeBGR');
+  @WebPDecodeBGRA := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPDecodeBGRA');
+  @WebPDecodeARGB := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPDecodeARGB');
+  @WebPDecodeYUV := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPDecodeYUV');
+  @WebPDecodeRGBInto := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPDecodeRGBInto');
+  @WebPDecodeRGBAInto := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPDecodeRGBAInto');
+  @WebPDecodeBGRInto := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPDecodeBGRInto');
+  @WebPDecodeBGRAInto := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPDecodeBGRAInto');
+  @WebPDecodeYUVInto := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPDecodeYUVInto');
+  @WebPINew := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPINew');
+  @WebPINewRGB := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPINewRGB');
+  @WebPINewYUV := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPINewYUV');
+  @WebPIDelete := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPIDelete');
+  @WebPIAppend := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPIAppend');
+  @WebPIUpdate := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPIUpdate');
+  @WebPIDecGetRGB := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPIDecGetRGB');
+  @WebPIDecGetYUV := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPIDecGetYUV');
+  @VP8New := BTMemoryGetProcAddress(wp_MemoryModule, 'VP8New');
+  @VP8GetHeaders := BTMemoryGetProcAddress(wp_MemoryModule, 'VP8GetHeaders');
+  @VP8Decode := BTMemoryGetProcAddress(wp_MemoryModule, 'VP8Decode');
+  @VP8Status := BTMemoryGetProcAddress(wp_MemoryModule, 'VP8Status');
+  @VP8StatusMessage := BTMemoryGetProcAddress(wp_MemoryModule, 'VP8StatusMessage');
+  @VP8Clear := BTMemoryGetProcAddress(wp_MemoryModule, 'VP8Clear');
+  @VP8Delete := BTMemoryGetProcAddress(wp_MemoryModule, 'VP8Delete');
+  @WebPGetEncoderVersion := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPGetEncoderVersion');
+  @WebPEncodeRGB := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPEncodeRGB');
+  @WebPEncodeBGR := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPEncodeBGR');
+  @WebPEncodeRGBA := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPEncodeRGBA');
+  @WebPEncodeBGRA := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPEncodeBGRA');
+  @WebPEncodeLosslessRGB := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPEncodeLosslessRGB');
+  @WebPEncodeLosslessBGR := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPEncodeLosslessBGR');
+  @WebPEncodeLosslessRGBA := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPEncodeLosslessRGBA');
+  @WebPEncodeLosslessBGRA := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPEncodeLosslessBGRA');
+  @WebPValidateConfig := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPValidateConfig');
+  @WebPPictureAlloc := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPPictureAlloc');
+  @WebPPictureFree := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPPictureFree');
+  @WebPPictureCopy := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPPictureCopy');
+  @WebPPictureCrop := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPPictureCrop');
+  @WebPPictureImportRGB := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPPictureImportRGB');
+  @WebPPictureImportRGBA := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPPictureImportRGBA');
+  @WebPPictureImportBGR := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPPictureImportBGR');
+  @WebPPictureImportBGRA := BTMemoryGetProcAddress(wp_MemoryModule, 'WebPPictureImportBGRA');
+
+  Result := True;
+end;
+
+procedure libwebp_FreeLibrary;
+begin
+  if wp_MemoryModule <> nil then
+    BTMemoryFreeLibrary(wp_MemoryModule);
 end;
 
 end.

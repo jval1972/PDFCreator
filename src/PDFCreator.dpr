@@ -36,7 +36,8 @@ uses
   LibTiffDelphi in 'LibTiffDelphi.pas',
   ZLibDelphi in 'ZLibDelphi.pas',
   xTIFF in 'xTIFF.pas',
-  frm_options in 'frm_options.pas' {OptionsForm};
+  frm_options in 'frm_options.pas' {OptionsForm},
+  libwebpdll in 'libwebpdll.pas';
 
 {$R *.res}
 

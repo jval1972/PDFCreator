@@ -91,7 +91,7 @@ ImageBase=4194304
 ExeDescription=
 [Directories]
 OutputDir=..\bin
-UnitOutputDir=..\dcu
+UnitOutputDir=..\dcu\CBRZ2PDF
 PackageDLLOutputDir=
 PackageDCPOutputDir=
 SearchPath=
@@ -133,9 +133,10 @@ Item0=WinTypes=Windows;WinProcs=Windows;DbiTypes=BDE;DbiProcs=BDE;DbiErrs=BDE;
 Count=1
 Item0=C:\TMS-Component-Pack-v9.2.4.0-Full-Source-main
 [HistoryLists\hlUnitOutputDirectory]
-Count=2
-Item0=..\dcu
-Item1=.\dcu
+Count=3
+Item0=..\dcu\CBRZ2PDF
+Item1=..\dcu
+Item2=.\dcu
 [HistoryLists\hlOutputDirectorry]
 Count=4
 Item0=..\bin
