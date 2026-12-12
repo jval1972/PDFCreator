@@ -51,7 +51,7 @@ var
   optzipcompression: Integer = Ord(clFastest);
 
 const
-  NUMDEFAULTS = {$IFDEF CRBZ2PDF}4{$ELSE}9{$ENDIF};
+  NUMDEFAULTS = {$IFDEF CBRZ2PDF}4{$ELSE}9{$ENDIF};
 
   defaults: array[0..NUMDEFAULTS - 1] of default_t = (
   {$IFNDEF CBRZ2PDF}
