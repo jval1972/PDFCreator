@@ -1,7 +1,8 @@
 # PDFCreator application & CBRZ2PDF command line utility 
   
 -Use PDFCreator to create pdf & cbz files from images.  
--Use CBRZ2PDF to convert *.cbr or *.cbz file to pdf.  
+-Use CBRZ2PDF to convert *.cbr or *.cbz file to pdf.
+-Supperts jpg, png and webp images.
 
 ## Screenshots
 
