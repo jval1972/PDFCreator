@@ -2,7 +2,7 @@
   
 -Use PDFCreator to create pdf & cbz files from images.  
 -Use CBRZ2PDF to convert *.cbr or *.cbz file to pdf.
--Supperts jpg, png and webp images.
+-Supports jpg, png and webp images.
 
 ## Screenshots
 
